@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang Belajar Bu Firly - Matematika Kelas 5</title>
+<style>
+:root{
+  --primary:#5b55c8;--secondary:#eeeefe;--dark:#242447;
+  --green:#16865c;--red:#c33b50;--bg:#f5f6fc;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
+header{background:linear-gradient(120deg,#5149bd,#8278e9);color:white;padding:30px 18px;text-align:center}
+header h1{margin:0;font-size:clamp(24px,5vw,36px)}
+header p{margin:8px 0 0}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+button{border:0;border-radius:10px;padding:11px 16px;background:var(--primary);color:white;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(.94)}
+button:disabled{opacity:.45;cursor:not-allowed}
+nav button{background:var(--secondary);color:var(--primary)}
+nav button.active{background:var(--primary);color:white}
+.container{max-width:1000px;margin:24px auto;padding:0 16px}
+.panel{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 3px 14px #25255b0d}
+h2{color:var(--primary);margin-top:0}
+h3{margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.tile{background:#f1f0ff;padding:17px;border-radius:13px}
+.tile h3{color:var(--primary)}
+.topic{border-left:4px solid var(--primary);padding:10px 15px;margin:15px 0;background:#fafaff}
+.example{background:#effaf5;padding:14px;border-radius:10px;margin:12px 0}
+.muted{color:#777}
+.hidden{display:none!important}
+.progress{height:10px;background:#e8e8f1;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:var(--green);width:0;transition:.2s}
+.option{display:block;width:100%;text-align:left;margin:9px 0;background:#f1f0ff;color:var(--dark);border:2px solid transparent}
+.option.selected{border-color:var(--primary);background:#e5e3ff}
+.option.correct{border-color:var(--green);background:#e9f8f0}
+.option.wrong{border-color:var(--red);background:#fff0f1}
+.question-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#777;font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.secondary{background:#e9e8f8;color:var(--primary)}
+.result{font-size:38px;color:var(--primary);font-weight:bold}
+footer{text-align:center;padding:25px;color:#777}
+input{padding:10px;border:1px solid #ddd;border-radius:8px;max-width:100%}
+@media(max-width:600px){
+ .panel{padding:17px}
+ nav{position:static}
+ nav button{flex:1 1 40%}
+ .actions button{flex:1}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 Ruang Belajar Bu Firly</h1>
+  <p>Belajar Matematika Menyenangkan • Kelas V SD</p>
+  <p>Belajar, Berlatih, dan Raih Prestasi!</p>
+</header>
+
+<nav>
+  <button class="active" data-page="home">Beranda</button>
+  <button data-page="materi">Materi</button>
+  <button data-page="latihan">Latihan Soal</button>
+  <button data-page="progres">Progres Belajar</button>
+</nav>
+
+<main class="container">
+<section id="home" class="page">
+ <div class="panel">
+  <h2>Selamat Datang, Sobat Matematika! 👋</h2>
+  <p>Selamat datang di Ruang Belajar Bu Firly. Di sini kamu dapat mempelajari materi Matematika kelas V, berlatih mengerjakan soal, dan mengetahui hasil belajarmu.</p>
+  <div class="grid">
+   <div class="tile"><h3>📖 Materi Lengkap</h3><p>Pelajari konsep dan contoh soal dengan mudah.</p></div>
+   <div class="tile"><h3>✏️ 30 Soal Latihan</h3><p>Uji pemahamanmu melalui latihan pilihan ganda.</p></div>
+   <div class="tile"><h3>🎯 Evaluasi Otomatis</h3><p>Ketahui nilai dan pembahasan jawabanmu.</p></div>
+   <div class="tile"><h3>⭐ Progres Belajar</h3><p>Catatan belajarmu tersimpan di perangkat.</p></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Target Belajarmu</h2>
+  <p>Kerjakan 30 soal latihan sampai selesai. Baca pembahasan setiap soal agar semakin memahami Matematika.</p>
+  <button onclick="showPage('materi')">Mulai Belajar</button>
+  <button class="secondary" onclick="showPage('latihan')">Mulai Latihan Soal</button>
+ </div>
+</section>
+
+<section id="materi" class="page hidden">
+ <div class="panel">
+  <h2>📖 Materi Matematika Kelas V</h2>
+  <p>Pelajari materi berikut secara berurutan. Baca penjelasan dan perhatikan contoh pengerjaannya.</p>
+  <div id="materi-list"></div>
+ </div>
+</section>
+
+<section id="latihan" class="page hidden">
+ <div class="panel" id="start-box">
+  <h2>✏️ Latihan Evaluasi Matematika</h2>
+  <p>Latihan terdiri atas 30 soal pilihan ganda. Soal dan pilihan jawaban diacak setiap kali kamu memulai sesi baru.</p>
+  <p><b>Jumlah soal: 30 nomor</b></p>
+  <p>Kerjakan dengan teliti. Setelah selesai, tekan tombol selesai untuk melihat nilai dan pembahasan.</p>
+  <button onclick="startQuiz()">Mulai 30 Soal</button>
+ </div>
+ <div class="panel hidden" id="quiz-box">
+  <div class="question-meta"><span id="number"></span><span id="answered"></span></div>
+  <div class="progress"><div id="bar"></div></div>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="actions">
+   <button class="secondary" id="prev" onclick="move(-1)">Sebelumnya</button>
+   <button id="next" onclick="move(1)">Berikutnya</button>
+   <button id="finish" onclick="finishQuiz()">Selesai & Evaluasi</button>
+  </div>
+ </div>
+ <div class="panel hidden" id="result-box"></div>
+</section>
+
+<section id="progres" class="page hidden">
+ <div class="panel">
+  <h2>⭐ Progres Belajarmu</h2>
+  <div id="progress-info"></div>
+  <p class="muted">Data tersimpan secara lokal pada browser/perangkat ini. Menghapus data browser dapat menghapus catatan belajar.</p>
+  <button class="secondary" onclick="resetProgress()">Hapus Riwayat Belajar</button>
+ </div>
+</section>
+</main>
+<footer>© Ruang Belajar Bu Firly • Matematika Kelas V SD</footer>
+
+<script>
+const materials=[
+{title:"1. Bilangan Cacah dan Operasi Hitung",body:`
+<p>Bilangan cacah adalah bilangan yang dimulai dari 0, 1, 2, 3, dan seterusnya. Dalam kehidupan sehari-hari kita menggunakannya untuk menghitung jumlah benda, uang, dan banyak siswa.</p>
+<div class="topic"><b>Operasi hitung:</b><ul><li>Penjumlahan (+): menggabungkan jumlah.</li><li>Pengurangan (−): mencari selisih.</li><li>Perkalian (×): penjumlahan berulang.</li><li>Pembagian (÷): membagi sama banyak.</li></ul></div>
+<div class="example"><b>Contoh:</b> 125 + 240 = 365.<br>Contoh perkalian: 25 × 4 = 100.<br>Contoh pembagian: 120 ÷ 6 = 20.</div>
+<p>Ingat urutan operasi hitung: kerjakan yang berada di dalam kurung terlebih dahulu, kemudian perkalian/pembagian, lalu penjumlahan/pengurangan.</p>`},
+{title:"2. Pecahan",body:`
+<p>Pecahan menyatakan bagian dari keseluruhan. Pecahan ditulis dalam bentuk pembilang per penyebut.</p>
+<div class="topic"><b>Contoh bentuk pecahan:</b> ¾ berarti 3 bagian dari 4 bagian yang sama besar.</div>
+<p>Untuk menjumlahkan pecahan dengan penyebut sama, jumlahkan pembilangnya dan pertahankan penyebutnya.</p>
+<div class="example"><b>Contoh:</b><br>2/5 + 1/5 = 3/5.<br><br>Untuk penyebut berbeda, samakan penyebut terlebih dahulu.<br>1/2 + 1/4 = 2/4 + 1/4 = 3/4.</div>
+<p>Pecahan senilai adalah pecahan yang nilainya sama, misalnya 1/2 = 2/4 = 3/6.</p>`},
+{title:"3. Desimal dan Persen",body:`
+<p>Bilangan desimal menggunakan tanda koma. Persen berarti per seratus.</p>
+<div class="topic">1/2 = 0,5 = 50%.<br>1/4 = 0,25 = 25%.<br>3/4 = 0,75 = 75%.</div>
+<div class="example"><b>Contoh:</b> 25% dari 200 = 25/100 × 200 = 50.</div>
+<p>Untuk mengubah desimal menjadi persen, kalikan dengan 100%. Contoh: 0,35 = 35%.</p>`},
+{title:"4. Pengukuran",body:`
+<p>Pengukuran digunakan untuk mengetahui panjang, massa, waktu, dan volume.</p>
+<div class="topic"><b>Satuan penting:</b><ul><li>1 km = 1.000 m</li><li>1 m = 100 cm</li><li>1 kg = 1.000 gram</li><li>1 liter = 1.000 mililiter</li><li>1 jam = 60 menit</li></ul></div>
+<div class="example"><b>Contoh:</b> 3 km = 3 × 1.000 = 3.000 meter.</div>`},
+{title:"5. Bangun Datar",body:`
+<p>Bangun datar adalah bentuk dua dimensi yang memiliki panjang dan lebar.</p>
+<div class="topic"><b>Rumus penting:</b><ul><li>Persegi: K = 4 × sisi; L = sisi × sisi.</li><li>Persegi panjang: K = 2 × (p + l); L = p × l.</li><li>Segitiga: L = ½ × alas × tinggi.</li><li>Jajar genjang: L = alas × tinggi.</li></ul></div>
+<div class="example"><b>Contoh:</b> Persegi dengan sisi 6 cm memiliki luas 6 × 6 = 36 cm² dan keliling 4 × 6 = 24 cm.</div>`},
+{title:"6. Volume Bangun Ruang",body:`
+<p>Kubus dan balok merupakan bangun ruang yang memiliki volume.</p>
+<div class="topic"><b>Rumus:</b><ul><li>Volume kubus = sisi × sisi × sisi.</li><li>Volume balok = panjang × lebar × tinggi.</li></ul></div>
+<div class="example"><b>Contoh:</b> Balok berukuran 8 cm × 4 cm × 3 cm memiliki volume 8 × 4 × 3 = 96 cm³.</div>
+<p>Volume menunjukkan banyak ruang yang dapat diisi oleh suatu benda.</p>`}
+];
+
+document.getElementById("materi-list").innerHTML=materials.map(m=>`
+<div class="topic"><h3>${m.title}</h3>${m.body}</div>`).join("");
+
+const questions=[
+["Hasil dari 2.450 + 1.375 adalah ...",["3.725","3.825","3.7250","3.625"],1,"2.450 + 1.375 = 3.825. Tambahkan satuan, puluhan, ratusan, dan ribuan secara berurutan."],
+["Hasil dari 5.000 − 2.675 adalah ...",["2.225","2.325","2.425","2.525"],1,"5.000 − 2.675 = 2.325. Lakukan pengurangan dengan teknik meminjam."],
+["Hasil dari 125 × 8 adalah ...",["900","1.000","1.100","1.200"],1,"125 × 8 = 1.000."],
+["Hasil dari 1.440 ÷ 12 adalah ...",["100","110","120","130"],2,"12 × 120 = 1.440, jadi 1.440 ÷ 12 = 120."],
+["Nilai angka 7 pada bilangan 47.325 adalah ...",["7","70","700","7.000"],3,"Angka 7 menempati tempat ribuan, sehingga nilainya 7.000."],
+["Hasil dari 3/8 + 2/8 adalah ...",["5/8","5/16","1/8","6/8"],0,"Penyebut sama. Jumlahkan pembilang: 3 + 2 = 5, hasilnya 5/8."],
+["Hasil dari 7/10 − 3/10 adalah ...",["3/10","4/10","5/10","4/20"],1,"Kurangi pembilang: 7 − 3 = 4. Hasilnya 4/10."],
+["Pecahan yang senilai dengan 1/2 adalah ...",["1/3","2/4","3/4","2/5"],1,"Kalikan pembilang dan penyebut 1/2 dengan 2, diperoleh 2/4."],
+["Hasil dari 1/2 + 1/4 adalah ...",["1/4","2/4","3/4","4/4"],2,"Samakan penyebut: 1/2 = 2/4. Jadi 2/4 + 1/4 = 3/4."],
+["Pecahan 0,75 jika diubah menjadi persen adalah ...",["7,5%","25%","50%","75%"],3,"0,75 × 100% = 75%."],
+["25% dari 200 adalah ...",["25","40","50","75"],2,"25% = 25/100. Maka 25/100 × 200 = 50."],
+["Bentuk desimal dari 1/4 adalah ...",["0,2","0,25","0,4","0,5"],1,"1 dibagi 4 = 0,25."],
+["3 km sama dengan ... meter.",["30","300","3.000","30.000"],2,"1 km = 1.000 m. Jadi 3 km = 3.000 m."],
+["2,5 kg sama dengan ... gram.",["25","250","2.050","2.500"],3,"1 kg = 1.000 gram. Jadi 2,5 × 1.000 = 2.500 gram."],
+["2 jam sama dengan ... menit.",["60","90","120","180"],2,"1 jam = 60 menit. Jadi 2 × 60 = 120 menit."],
+["Keliling persegi dengan sisi 8 cm adalah ...",["16 cm","24 cm","32 cm","64 cm"],2,"Keliling persegi = 4 × sisi = 4 × 8 = 32 cm."],
+["Luas persegi dengan sisi 9 cm adalah ...",["18 cm²","36 cm²","72 cm²","81 cm²"],3,"Luas persegi = sisi × sisi = 9 × 9 = 81 cm²."],
+["Luas persegi panjang dengan panjang 12 cm dan lebar 5 cm adalah ...",["17 cm²","34 cm²","60 cm²","120 cm²"],2,"Luas = panjang × lebar = 12 × 5 = 60 cm²."],
+["Keliling persegi panjang panjang 10 cm dan lebar 4 cm adalah ...",["14 cm","20 cm","28 cm","40 cm"],2,"K = 2 × (10 + 4) = 28 cm."],
+["Luas segitiga dengan alas 10 cm dan tinggi 6 cm adalah ...",["16 cm²","30 cm²","60 cm²","120 cm²"],1,"L = ½ × alas × tinggi = ½ × 10 × 6 = 30 cm²."],
+["Volume kubus dengan sisi 4 cm adalah ...",["16 cm³","32 cm³","48 cm³","64 cm³"],3,"Volume kubus = 4 × 4 × 4 = 64 cm³."],
+["Volume balok berukuran 5 cm × 4 cm × 3 cm adalah ...",["12 cm³","20 cm³","60 cm³","80 cm³"],2,"Volume balok = 5 × 4 × 3 = 60 cm³."],
+["Bilangan berikut yang merupakan bilangan genap adalah ...",["135","247","368","591"],2,"Bilangan genap berakhir dengan 0, 2, 4, 6, atau 8. Angka 368 berakhir dengan 8."],
+["Hasil dari 15 × (8 + 2) adalah ...",["120","140","150","180"],2,"Kerjakan kurung dahulu: 8 + 2 = 10. Lalu 15 × 10 = 150."],
+["Hasil dari 144 ÷ 6 + 12 adalah ...",["24","30","36","42"],2,"Kerjakan pembagian dahulu: 144 ÷ 6 = 24. Kemudian 24 + 12 = 36."],
+["Faktor dari bilangan 12 adalah ...",["1, 2, 3, 4, 6, 12","1, 3, 5, 12","2, 4, 8, 12","1, 2, 4, 8"],0,"Faktor adalah bilangan yang membagi habis. Faktor 12 adalah 1, 2, 3, 4, 6, dan 12."],
+["Kelipatan 6 yang kurang dari 30 adalah ...",["6, 12, 18, 24","6, 10, 16, 22","3, 6, 9, 12","12, 18, 24, 30"],0,"Kelipatan 6 diperoleh dari 6 × 1, 6 × 2, 6 × 3, dan 6 × 4."],
+["Rata-rata dari 6, 8, dan 10 adalah ...",["6","7","8","9"],2,"Rata-rata = jumlah data ÷ banyak data = (6 + 8 + 10) ÷ 3 = 8."],
+["Modus dari data 2, 3, 3, 4, 5 adalah ...",["2","3","4","5"],1,"Modus adalah nilai yang paling sering muncul. Angka 3 muncul dua kali."],
+["Sebuah pita panjangnya 5 meter dipotong menjadi 10 bagian sama panjang. Panjang tiap bagian adalah ...",["5 cm","10 cm","50 cm","100 cm"],2,"5 meter = 500 cm. Setiap bagian = 500 ÷ 10 = 50 cm."]
+];
+
+let quiz=[],answers=[],index=0,reviewMode=false,reviewItems=[];
+function shuffle(a){
+ let b=[...a];
+ for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
+ return b;
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="progres")renderProgress();
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+function startQuiz(items=null){
+ reviewMode=!!items;
+ let source=items||questions.map((q,i)=>({q,i}));
+ quiz=shuffle(source).map(item=>{
+  let q=item.q||questions[item.i];
+  let choices=q[1].map((v,i)=>({text:v,correct:i===q[2]}));
+  return {question:q[0],choices:shuffle(choices),explanation:q[3]};
+ });
+ answers=Array(quiz.length).fill(null);index=0;
+ document.getElementById("start-box").classList.add("hidden");
+ document.getElementById("result-box").classList.add("hidden");
+ document.getElementById("quiz-box").classList.remove("hidden");
+ renderQuestion();
+}
+function renderQuestion(){
+ let q=quiz[index];
+ document.getElementById("number").textContent=`Soal ${index+1} dari ${quiz.length}`;
+ document.getElementById("answered").textContent=`Terjawab: ${answers.filter(x=>x!==null).length}`;
+ document.getElementById("bar").style.width=((index+1)/quiz.length*100)+"%";
+ document.getElementById("question").textContent=q.question;
+ document.getElementById("options").innerHTML="";
+ q.choices.forEach((c,i)=>{
+  let b=document.createElement("button");
+  b.className="option"+(answers[index]===i?" selected":"");
+  b.textContent=String.fromCharCode(65+i)+". "+c.text;
+  b.onclick=()=>{answers[index]=i;renderQuestion()};
+  document.getElementById("options").appendChild(b);
+ });
+ document.getElementById("prev").disabled=index===0;
+ document.getElementById("next").disabled=index===quiz.length-1;
+ document.getElementById("finish").textContent=index===quiz.length-1?"Selesai & Evaluasi":"Selesai & Evaluasi";
+}
+function move(d){index=Math.max(0,Math.min(quiz.length-1,index+d));renderQuestion()}
+function finishQuiz(){
+ let correct=0;
+ quiz.forEach((q,i)=>{if(answers[i]!==null&&q.choices[answers[i]].correct)correct++});
+ let score=Math.round(correct/quiz.length*100);
+ let wrong=quiz.map((q,i)=>({q,answer:answers[i]})).filter(x=>x.answer===null||!x.q.choices[x.answer].correct);
+ let history=JSON.parse(localStorage.getItem("firlyMathHistory")||"[]");
+ history.push({date:new Date().toLocaleString("id-ID"),score,correct,total:quiz.length});
+ localStorage.setItem("firlyMathHistory",JSON.stringify(history));
+ localStorage.setItem("firlyMathLastWrong",JSON.stringify(wrong));
+ document.getElementById("quiz-box").classList.add("hidden");
+ let result=document.getElementById("result-box");
+ result.classList.remove("hidden");
+ result.innerHTML=`
+ <h2>🎉 Hasil Evaluasi</h2>
+ <div class="result">${score}</div>
+ <p>Nilai kamu: <b>${score}</b></p>
+ <p>Jawaban benar: <b>${correct}</b> dari ${quiz.length} soal.</p>
+ <p>${score>=80?"Hebat! Pertahankan prestasimu!":score>=60?"Bagus! Terus berlatih agar semakin baik.":"Jangan menyerah. Pelajari kembali materi dan coba lagi, ya!"}</p>
+ <hr><h2>Pembahasan Jawaban</h2>
+ ${quiz.map((q,i)=>{
+  let selected=answers[i]===null?"Belum dijawab":q.choices[answers[i]].text;
+  let right=q.choices.find(c=>c.correct).text;
+  let ok=answers[i]!==null&&q.choices[answers[i]].correct;
+  return `<div class="topic"><b>${i+1}. ${q.question}</b>
+  <p>Jawabanmu: <b>${selected}</b> — ${ok?"<span style='color:green'>Benar</span>":"<span style='color:#c33b50'>Belum tepat</span>"}</p>
+  <p>Jawaban benar: <b>${right}</b></p>
+  <p><b>Pembahasan:</b> ${q.explanation}</p></div>`;
+ }).join("")}
+ <div class="actions">
+ <button onclick="retryWrong()">Ulangi Soal yang Salah (${wrong.length})</button>
+ <button class="secondary" onclick="newSession()">Kerjakan 30 Soal Lagi</button>
+ <button class="secondary" onclick="showPage('progres')">Lihat Progres</button>
+ </div>`;
+}
+function retryWrong(){
+ let wrong=JSON.parse(localStorage.getItem("firlyMathLastWrong")||"[]");
+ if(!wrong.length){alert("Selamat! Tidak ada jawaban yang salah.");return}
+ startQuiz(wrong);
+}
+function newSession(){
+ document.getElementById("start-box").classList.remove("hidden");
+ document.getElementById("result-box").classList.add("hidden");
+}
+function renderProgress(){
+ let h=JSON.parse(localStorage.getItem("firlyMathHistory")||"[]");
+ let el=document.getElementById("progress-info");
+ if(!h.length){el.innerHTML="<p>Belum ada riwayat latihan. Ayo mulai mengerjakan soal!</p>";return}
+ let avg=Math.round(h.reduce((s,x)=>s+x.score,0)/h.length);
+ el.innerHTML=`<div class="grid">
+ <div class="tile"><h3>${h.length}</h3><p>Jumlah sesi latihan</p></div>
+ <div class="tile"><h3>${avg}</h3><p>Rata-rata nilai</p></div>
+ <div class="tile"><h3>${Math.max(...h.map(x=>x.score))}</h3><p>Nilai tertinggi</p></div>
+ </div><h3>Riwayat Latihan</h3>
+ ${h.slice().reverse().map(x=>`<div class="topic"><b>Nilai ${x.score}</b> — ${x.correct}/${x.total} benar<br><small>${x.date}</small></div>`).join("")}`;
+}
+function resetProgress(){
+ if(confirm("Yakin ingin menghapus seluruh riwayat belajar?")){
+ localStorage.removeItem("firlyMathHistory");
+ localStorage.removeItem("firlyMathLastWrong");
+ renderProgress();
+ }
+}
+</script>
+</body>
+</html>
